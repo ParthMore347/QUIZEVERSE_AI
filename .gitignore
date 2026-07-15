@@ -1,0 +1,13 @@
+# Ignore backend environment variables
+backend/.env
+.env
+
+# Ignore Python cache files
+**/__pycache__/
+*.pyc
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+
+*.pdf
