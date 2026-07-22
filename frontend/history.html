@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuizVerse • History Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/dark-mode.css">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-950 text-gray-800 dark:text-gray-200 transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <nav class="bg-white dark:bg-gray-900 shadow-sm border-b border-gray-100 dark:border-gray-800 sticky top-0 z-50 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2">
+        <img src="/static/logo.png" width="40" alt="QuizVerse Logo" class="rounded-lg">
+        <span class="text-xl font-bold text-gray-900 dark:text-white">QuizVerse</span>
+      </a>
+
+      <div class="flex items-center gap-4">
+        <a href="/" class="text-sm font-medium hover:text-purple-600 dark:hover:text-purple-400">Home</a>
+        <button id="darkModeToggle" class="w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 flex items-center justify-center transition">
+          <i class="fas fa-sun text-gray-700 dark:text-yellow-400" id="sunIcon"></i>
+          <i class="fas fa-moon text-gray-400 dark:text-gray-300" id="moonIcon" style="display: none;"></i>
+        </button>
+        <span id="userBadge" class="hidden md:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 text-xs font-semibold border border-purple-100 dark:border-purple-900">
+          <i class="fas fa-user-circle text-sm"></i>
+          <span id="usernameSpan">Guest</span>
+        </span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-8">
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <h1 class="text-3xl font-extrabold text-gray-900 dark:text-white">Learning History</h1>
+        <p class="text-gray-500 dark:text-gray-400 mt-1">Track your progress and review generated resources.</p>
+      </div>
+      <a href="/" class="bg-purple-600 hover:bg-purple-700 text-white font-semibold py-2 px-4 rounded-xl transition text-sm flex items-center gap-2">
+        <i class="fas fa-plus"></i> Create New
+      </a>
+    </div>
+
+    <!-- Analytics Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-10">
+      <div class="bg-white dark:bg-gray-900 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 flex items-center gap-4">
+        <div class="w-12 h-12 rounded-xl bg-purple-100 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 flex items-center justify-center text-xl">
+          <i class="fas fa-book-open"></i>
+        </div>
+        <div>
+          <span class="block text-2xl font-bold text-gray-900 dark:text-white" id="totalQuizzes">0</span>
+          <span class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Total Generated Items</span>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-gray-900 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 flex items-center gap-4">
+        <div class="w-12 h-12 rounded-xl bg-green-100 dark:bg-green-950/60 text-green-600 dark:text-green-400 flex items-center justify-center text-xl">
+          <i class="fas fa-clipboard-check"></i>
+        </div>
+        <div>
+          <span class="block text-2xl font-bold text-gray-900 dark:text-white" id="totalAttempts">0</span>
+          <span class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Quiz Attempts</span>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-gray-900 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 flex items-center gap-4">
+        <div class="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center text-xl">
+          <i class="fas fa-chart-line"></i>
+        </div>
+        <div>
+          <span class="block text-2xl font-bold text-gray-900 dark:text-white" id="avgScore">0%</span>
+          <span class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Average Score</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- History Tables -->
+    <div class="grid lg:grid-cols-3 gap-8">
+      
+      <!-- List of Quizzes/Summaries -->
+      <div class="lg:col-span-2 space-y-6">
+        <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6">
+          <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+            <i class="fas fa-history text-purple-600"></i> Past Generations
+          </h3>
+          <div id="noHistory" class="hidden text-center py-10">
+            <i class="fas fa-folder-open text-gray-300 text-4xl mb-3"></i>
+            <p class="text-gray-500">You haven't generated any study guides or quizzes yet.</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-100 dark:divide-gray-850" id="historyTable">
+              <thead>
+                <tr class="text-left text-xs font-bold text-gray-500 uppercase tracking-wider">
+                  <th class="pb-3">Title</th>
+                  <th class="pb-3">Type</th>
+                  <th class="pb-3">Created At</th>
+                  <th class="pb-3 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-100 dark:divide-gray-800/50" id="historyList">
+                <!-- Javascript will populate rows -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- List of Attempts -->
+      <div class="space-y-6">
+        <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-6">
+          <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+            <i class="fas fa-award text-purple-600"></i> Recent Scores
+          </h3>
+          <div id="noAttempts" class="hidden text-center py-10">
+            <i class="fas fa-chart-bar text-gray-300 text-4xl mb-3"></i>
+            <p class="text-gray-500">No attempts logged yet.</p>
+          </div>
+          <div class="space-y-3" id="attemptsList">
+            <!-- Javascript will populate attempts -->
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="bg-gray-800 text-gray-400 py-6 mt-12 text-center text-sm">
+    © 2026 QuizVerse | College Project
+  </footer>
+
+  <script src="/static/dark-mode.js"></script>
+  <script>
+    // Dynamic API Host Resolution
+    const getApiBaseUrl = () => {
+        if (window.location.origin && window.location.origin.includes(':8000')) {
+            return '';
+        }
+        if (window.location.protocol.startsWith('http')) {
+            return window.location.origin.replace(/:\d+$/, ':8000');
+        }
+        return 'http://127.0.0.1:8000';
+    };
+    const API_BASE_URL = getApiBaseUrl();
+    const token = localStorage.getItem('token');
+
+    if (!token) {
+      window.location.href = '/login';
+    }
+
+    // Set username badge
+    const username = localStorage.getItem('username') || 'User';
+    document.getElementById('usernameSpan').textContent = username;
+    document.getElementById('userBadge').classList.remove('hidden');
+
+    // Fetch and populate dashboard
+    async function loadDashboard() {
+      try {
+        const historyResponse = await fetch(`${API_BASE_URL}/api/history/`, {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        
+        if (!historyResponse.ok) {
+          if (historyResponse.status === 401) {
+            localStorage.clear();
+            window.location.href = '/login';
+          }
+          throw new Error("Failed to load history");
+        }
+
+        const historyData = await historyResponse.json();
+        
+        const attemptsResponse = await fetch(`${API_BASE_URL}/api/attempts/`, {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const attemptsData = await attemptsResponse.json();
+
+        // Populate metrics
+        document.getElementById('totalQuizzes').textContent = historyData.length;
+        document.getElementById('totalAttempts').textContent = attemptsData.length;
+        
+        if (attemptsData.length > 0) {
+          const sumScore = attemptsData.reduce((sum, item) => sum + item.score, 0);
+          document.getElementById('avgScore').textContent = `${Math.round(sumScore / attemptsData.length)}%`;
+        } else {
+          document.getElementById('avgScore').textContent = `0%`;
+        }
+
+        // Render past generations
+        const historyList = document.getElementById('historyList');
+        if (historyData.length === 0) {
+          document.getElementById('noHistory').classList.remove('hidden');
+          document.getElementById('historyTable').classList.add('hidden');
+        } else {
+          historyList.innerHTML = historyData.map(item => {
+            const isQuiz = item.mode === 'quiz';
+            const badgeClass = isQuiz 
+              ? 'bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border-purple-100 dark:border-purple-900' 
+              : 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border-indigo-100 dark:border-indigo-900';
+            const badgeIcon = isQuiz ? '<i class="fas fa-trophy mr-1"></i>' : '<i class="fas fa-book-open mr-1"></i>';
+            const badgeText = isQuiz ? 'Quiz' : 'Study Guide';
+
+            return `
+              <tr class="hover:bg-gray-50/50 dark:hover:bg-gray-800/30 transition">
+                <td class="py-4 font-semibold text-sm max-w-xs truncate" title="${item.title}">${item.title}</td>
+                <td class="py-4">
+                  <span class="inline-flex items-center text-xs px-2 py-0.5 rounded-full border ${badgeClass}">
+                    ${badgeIcon} ${badgeText}
+                  </span>
+                </td>
+                <td class="py-4 text-xs text-gray-500">${item.created_at}</td>
+                <td class="py-4 text-right">
+                  <button onclick="loadItem(${item.id})" class="text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300 font-semibold text-sm transition">
+                    Open <i class="fas fa-arrow-right text-xs ml-1"></i>
+                  </button>
+                </td>
+              </tr>
+            `;
+          }).join('');
+        }
+
+        // Render attempts list
+        const attemptsList = document.getElementById('attemptsList');
+        if (attemptsData.length === 0) {
+          document.getElementById('noAttempts').classList.remove('hidden');
+        } else {
+          attemptsList.innerHTML = attemptsData.map(attempt => {
+            let scoreColor = 'text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/30 border-red-100 dark:border-red-900';
+            if (attempt.score >= 70) {
+              scoreColor = 'text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-950/30 border-green-100 dark:border-green-900';
+            } else if (attempt.score >= 40) {
+              scoreColor = 'text-yellow-600 dark:text-yellow-400 bg-yellow-50 dark:bg-yellow-950/30 border-yellow-100 dark:border-yellow-900';
+            }
+
+            return `
+              <div class="p-4 bg-gray-50 dark:bg-gray-850/60 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center justify-between hover:scale-[1.01] transition-transform">
+                <div class="max-w-[70%]">
+                  <h4 class="font-bold text-sm truncate text-gray-900 dark:text-white" title="${attempt.quiz_title}">${attempt.quiz_title}</h4>
+                  <span class="text-xs text-gray-400 block mt-1">${attempt.created_at}</span>
+                </div>
+                <div class="px-3 py-1 rounded-full border text-sm font-bold flex items-center gap-1 ${scoreColor}">
+                  <span>${attempt.score}%</span>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function loadItem(id) {
+      // Store item ID to open directly on main page
+      localStorage.setItem('activeHistoryItem', id);
+      window.location.href = '/';
+    }
+
+    loadDashboard();
+  </script>
+</body>
+</html>

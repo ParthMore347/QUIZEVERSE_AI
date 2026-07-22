@@ -11,3 +11,7 @@ backend/.env
 Thumbs.db
 
 *.pdf
+
+# Ignore SQLite database files
+*.db
+backend/*.db

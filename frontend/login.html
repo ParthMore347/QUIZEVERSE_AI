@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuizVerse • Sign In</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/dark-mode.css">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 transition-colors duration-200">
+  
+  <!-- Subtle theme toggle button -->
+  <div class="absolute top-4 right-4">
+    <button id="darkModeToggle" class="w-10 h-10 rounded-lg bg-white/80 dark:bg-gray-800/80 shadow-md hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center justify-center transition border border-gray-200/50 dark:border-gray-700/50">
+      <i class="fas fa-sun text-gray-700 dark:text-yellow-400" id="sunIcon"></i>
+      <i class="fas fa-moon text-gray-400 dark:text-gray-300" id="moonIcon" style="display: none;"></i>
+    </button>
+  </div>
+
+  <div class="max-w-md w-full space-y-8 bg-white dark:bg-gray-900 p-8 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-800 transition-all duration-300">
+    <div class="text-center">
+      <a href="/" class="inline-flex items-center gap-2 mb-4">
+        <img src="/static/logo.png" width="48" alt="QuizVerse Logo" class="rounded-lg">
+        <span class="text-2xl font-bold bg-gradient-to-r from-purple-600 to-indigo-600 dark:from-purple-400 dark:to-indigo-400 bg-clip-text text-transparent">QuizVerse</span>
+      </a>
+      <h2 class="text-3xl font-extrabold text-gray-900 dark:text-white">Welcome back</h2>
+      <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+        Sign in to save your quizzes and review history.
+      </p>
+    </div>
+
+    <form id="loginForm" class="mt-8 space-y-4">
+      <div id="errorAlert" class="hidden bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 p-4 rounded-xl text-sm text-red-600 dark:text-red-400 flex items-center gap-2">
+        <i class="fas fa-exclamation-circle"></i>
+        <span id="errorMessage">An error occurred</span>
+      </div>
+
+      <div class="space-y-1">
+        <label for="username" class="text-xs font-bold text-gray-600 dark:text-gray-400 uppercase tracking-wider">Username</label>
+        <div class="relative">
+          <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
+            <i class="fas fa-user"></i>
+          </span>
+          <input id="username" name="username" type="text" required class="appearance-none rounded-xl relative block w-full pl-10 pr-3 py-3 border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 placeholder-gray-400 dark:placeholder-gray-500 text-gray-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent text-sm transition" placeholder="Enter username">
+        </div>
+      </div>
+
+      <div class="space-y-1">
+        <label for="password" class="text-xs font-bold text-gray-600 dark:text-gray-400 uppercase tracking-wider">Password</label>
+        <div class="relative">
+          <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
+            <i class="fas fa-lock"></i>
+          </span>
+          <input id="password" name="password" type="password" required class="appearance-none rounded-xl relative block w-full pl-10 pr-3 py-3 border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 placeholder-gray-400 dark:placeholder-gray-500 text-gray-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent text-sm transition" placeholder="••••••••">
+        </div>
+      </div>
+
+      <div class="pt-2">
+        <button type="submit" id="submitBtn" class="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-semibold rounded-xl text-white bg-purple-600 hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500 transition shadow-lg shadow-purple-500/20">
+          <span id="btnText">Sign In</span>
+          <span id="btnSpinner" class="hidden absolute inset-y-0 right-4 flex items-center">
+            <i class="fas fa-spinner fa-spin text-white"></i>
+          </span>
+        </button>
+      </div>
+    </form>
+
+    <div class="text-center mt-6 pt-6 border-t border-gray-100 dark:border-gray-800">
+      <p class="text-sm text-gray-500 dark:text-gray-400">
+        New to QuizVerse? 
+        <a href="/signup" class="font-semibold text-purple-600 hover:text-purple-500 dark:text-purple-400 dark:hover:text-purple-300">Create an account</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="/static/dark-mode.js"></script>
+  <script>
+    // Dynamic API Host Resolution
+    const getApiBaseUrl = () => {
+        if (window.location.origin && window.location.origin.includes(':8000')) {
+            return '';
+        }
+        if (window.location.protocol.startsWith('http')) {
+            return window.location.origin.replace(/:\d+$/, ':8000');
+        }
+        return 'http://127.0.0.1:8000';
+    };
+    const API_BASE_URL = getApiBaseUrl();
+
+    const loginForm = document.getElementById('loginForm');
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+    const errorAlert = document.getElementById('errorAlert');
+    const errorMessage = document.getElementById('errorMessage');
+    const submitBtn = document.getElementById('submitBtn');
+    const btnText = document.getElementById('btnText');
+    const btnSpinner = document.getElementById('btnSpinner');
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      errorAlert.classList.add('hidden');
+      
+      const username = usernameInput.value.trim();
+      const password = passwordInput.value;
+
+      setLoading(true);
+
+      try {
+        const response = await fetch(`${API_BASE_URL}/auth/login/`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ username, password })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.detail || "Authentication failed.");
+        }
+
+        if (data.status === 'success' && data.access_token) {
+          localStorage.setItem('token', data.access_token);
+          localStorage.setItem('username', data.username);
+          window.location.href = '/';
+        } else {
+          throw new Error("Invalid response schema.");
+        }
+      } catch (err) {
+        showError(err.message);
+        setLoading(false);
+      }
+    });
+
+    function showError(msg) {
+      errorMessage.textContent = msg;
+      errorAlert.classList.remove('hidden');
+    }
+
+    function setLoading(isLoading) {
+      if (isLoading) {
+        submitBtn.disabled = true;
+        btnText.textContent = "Signing In...";
+        btnSpinner.classList.remove('hidden');
+      } else {
+        submitBtn.disabled = false;
+        btnText.textContent = "Sign In";
+        btnSpinner.classList.add('hidden');
+      }
+    }
+  </script>
+</body>
+</html>

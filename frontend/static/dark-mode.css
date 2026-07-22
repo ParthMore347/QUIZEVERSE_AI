@@ -1,0 +1,216 @@
+/* ==========================================================================
+   QuizVerse Theme & Color System (Light & Dark Modes)
+   ========================================================================== */
+
+/* Light Mode Defaults & Palette Overrides */
+body:not(.dark) {
+  background-color: #fdfbf7 !important; /* Soft warm ivory/alabaster */
+  color: #2e2a24 !important;            /* Warm soft charcoal */
+}
+
+body:not(.dark) nav,
+body:not(.dark) aside,
+body:not(.dark) header {
+  background-color: #f7f4ed !important; /* Deeper warm linen for header/sidebar */
+  border-color: #eaddd3 !important;      /* Soft warm border */
+}
+
+body:not(.dark) .bg-white {
+  background-color: #ffffff !important; /* Crisp white card containers for readability */
+}
+
+body:not(.dark) .bg-gray-50 {
+  background-color: #fdfbf7 !important; /* Sync body backgrounds */
+}
+
+body:not(.dark) .bg-gray-100 {
+  background-color: #f3eee3 !important; /* Warm beige for interactive widgets */
+}
+
+body:not(.dark) .text-gray-950,
+body:not(.dark) .text-gray-900,
+body:not(.dark) .text-gray-800,
+body:not(.dark) .text-gray-700 {
+  color: #2e2a24 !important;            /* Premium warm charcoal text */
+}
+
+body:not(.dark) .text-gray-600,
+body:not(.dark) .text-gray-500 {
+  color: #70695d !important;            /* Warm muted grey */
+}
+
+body:not(.dark) .text-gray-400 {
+  color: #928a7d !important;            /* Light warm grey */
+}
+
+body:not(.dark) .border-gray-100,
+body:not(.dark) .border-gray-150,
+body:not(.dark) .border-gray-200,
+body:not(.dark) .border-gray-250 {
+  border-color: #ebdcd0 !important;      /* Warm border system */
+}
+
+body:not(.dark) select,
+body:not(.dark) textarea,
+body:not(.dark) input {
+  background-color: #fdfbf7 !important;
+  border-color: #ebdcd0 !important;
+  color: #2e2a24 !important;
+}
+
+body:not(.dark) select:focus,
+body:not(.dark) textarea:focus,
+body:not(.dark) input:focus {
+  border-color: #9333ea !important;
+}
+
+body:not(.dark) .agent-input-container {
+  background: rgba(253, 251, 247, 0.9) !important;
+  border-color: #eaddd3 !important;
+}
+
+body:not(.dark) .sidebar-history-item:hover {
+  background-color: #f3eee3 !important;
+}
+
+.quiz-card {
+  background-color: #ffffff;
+  color: #2e2a24;
+  border: 1px solid #ebdcd0;
+}
+
+.quiz-question {
+  color: #2e2a24 !important;
+}
+
+.option-btn {
+  background-color: #ffffff;
+  color: #2e2a24 !important;
+  border: 1px solid #ebdcd0;
+  transition: all 0.2s ease-in-out;
+}
+
+.option-btn:hover:not(:disabled) {
+  background-color: #faf6ed !important;
+  border-color: #9333ea !important;
+  color: #6b21a8 !important;
+}
+
+.option-btn.opt-correct {
+  background-color: #dcfce7 !important;
+  border: 2px solid #16a34a !important;
+  color: #14532d !important;
+}
+
+.option-btn.opt-incorrect {
+  background-color: #ffe4e6 !important;
+  border: 2px solid #e11d48 !important;
+  color: #881337 !important;
+}
+
+.option-btn.opt-dimmed {
+  background-color: #fcfbfa !important;
+  border-color: #f3eee3 !important;
+  color: #928a7d !important;
+  opacity: 0.6;
+}
+
+/* ==========================================================================
+   Dark Mode Overrides
+   ========================================================================== */
+body.dark {
+  background-color: #0b0f19 !important;
+  color: #f8fafc !important;
+}
+
+body.dark nav {
+  background-color: #111827 !important;
+  border-bottom: 1px solid #1f2937 !important;
+}
+
+body.dark footer {
+  background-color: #030712 !important;
+}
+
+body.dark .quiz-card,
+body.dark #quizPlayground>div {
+  background-color: #111827 !important;
+  border-color: #1f2937 !important;
+  color: #f8fafc !important;
+}
+
+body.dark .quiz-question,
+body.dark #questionText {
+  color: #f8fafc !important;
+}
+
+body.dark .option-btn {
+  background-color: #1f2937 !important;
+  color: #f3f4f6 !important;
+  border-color: #374151 !important;
+}
+
+body.dark .option-btn:hover:not(:disabled) {
+  background-color: #3b0764 !important;
+  border-color: #a855f7 !important;
+  color: #f3e8ff !important;
+}
+
+body.dark .option-btn.opt-correct {
+  background-color: #064e3b !important;
+  border: 2px solid #10b981 !important;
+  color: #ecfdf5 !important;
+}
+
+body.dark .option-btn.opt-incorrect {
+  background-color: #4c0519 !important;
+  border: 2px solid #f43f5e !important;
+  color: #fff1f2 !important;
+}
+
+body.dark .option-btn.opt-dimmed {
+  background-color: #111827 !important;
+  border-color: #1f2937 !important;
+  color: #4b5563 !important;
+  opacity: 0.4;
+}
+
+/* General Dark Mode Containers */
+body.dark .bg-white {
+  background-color: #111827 !important;
+  color: #f8fafc !important;
+}
+
+body.dark .bg-gray-50 {
+  background-color: #0b0f19 !important;
+}
+
+body.dark .bg-gray-100 {
+  background-color: #1f2937 !important;
+  color: #f8fafc !important;
+}
+
+body.dark .text-gray-900,
+body.dark .text-gray-800,
+body.dark .text-gray-700 {
+  color: #f3f4f6 !important;
+}
+
+body.dark .text-gray-500,
+body.dark .text-gray-400 {
+  color: #9ca3af !important;
+}
+
+body.dark .border-gray-100,
+body.dark .border-gray-200 {
+  border-color: #1f2937 !important;
+}
+
+body.dark #explanationBox {
+  background-color: #1e1b4b !important;
+  border-color: #3730a3 !important;
+}
+
+body.dark #explanationText {
+  color: #e0e7ff !important;
+}
