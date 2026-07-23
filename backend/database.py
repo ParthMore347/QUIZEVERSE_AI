@@ -1,10 +1,19 @@
 import os
 import datetime
-from sqlalchemy import create_engine, Column, Integer, String, Text, DateTime, ForeignKey
+from sqlalchemy import create_engine, Column, Integer, String, Text, DateTime, ForeignKey, Boolean
 from sqlalchemy.orm import declarative_base, sessionmaker, relationship
+from dotenv import load_dotenv
 
 # Setup absolute path for database file to prevent multi-location creation
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+# Load dotenv configurations
+env_path = os.path.join(BASE_DIR, ".env")
+if os.path.exists(env_path):
+    load_dotenv(dotenv_path=env_path)
+else:
+    load_dotenv()
+
 DATABASE_URL = os.environ.get("DATABASE_URL") or f"sqlite:///{os.path.join(BASE_DIR, 'quizverse.db')}"
 
 # SQLite requires connect_args={"check_same_thread": False}
@@ -55,6 +64,17 @@ class QuizAttempt(Base):
 
     user = relationship("User", back_populates="attempts")
     quiz = relationship("Quiz", back_populates="attempts")
+
+class RateLimitLog(Base):
+    __tablename__ = "rate_limit_logs"
+
+    id = Column(Integer, primary_key=True, index=True)
+    ip_address = Column(String, index=True, nullable=False)
+    identifier = Column(String, index=True, nullable=True)  # e.g. username/email for auth routes
+    endpoint = Column(String, nullable=False)
+    timestamp = Column(DateTime, default=datetime.datetime.utcnow, index=True)
+    success = Column(Boolean, default=False)
+
 
 def get_db():
     db = SessionLocal()

@@ -14,7 +14,9 @@ Quizverse AI is a full-stack, intelligent study companion and quiz generation pl
   - Real-time explanations for correct/incorrect answers using Server-Sent Events (`/explain-answer/`).
 - **Interactive Dashboard & Authentication**:
   - Secure signup and login flow using JWT (JSON Web Tokens).
-  - Multi-user data isolation.
+  - Multi-user data isolation with persistent session validation (stable across hot-reloads and restarts).
+- **Study Guide Export**:
+  - Export generated summaries as high-quality PDF files client-side, styled specifically for high-contrast printability.
 - **Comprehensive Analytics & History**:
   - Persistent history log of all generated quizzes and study guides.
   - Detailed tracking of quiz attempts, showing scores, correct/incorrect selections, and timestamps.
@@ -37,7 +39,7 @@ Quizverse AI is a full-stack, intelligent study companion and quiz generation pl
 ### Frontend
 - **Structure**: Vanilla HTML5 (semantic layout)
 - **Styling**: Vanilla CSS (Premium Glassmorphism & Dark Mode, interactive hover effects, smooth transitions)
-- **Logic**: Vanilla JavaScript (Modern Fetch API, EventSource for SSE streaming, dynamic DOM state management)
+- **Logic**: Vanilla JavaScript (Modern Fetch API, EventSource for SSE streaming, `html2pdf.js` for PDF generation, dynamic DOM state management)
 
 ---
 

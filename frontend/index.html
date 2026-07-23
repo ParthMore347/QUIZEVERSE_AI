@@ -29,6 +29,8 @@
   
   <!-- Add marked library for study summary markdown parsing -->
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <!-- Add html2pdf library for study summary PDF generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
   <style>
     body {
@@ -341,7 +343,7 @@
                   <button id="copySummaryBtn" class="bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 font-semibold p-2.5 rounded-xl transition text-xs flex items-center gap-1.5" title="Copy to clipboard">
                     <i class="fas fa-copy"></i> Copy
                   </button>
-                  <button id="downloadSummaryBtn" class="bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 font-semibold p-2.5 rounded-xl transition text-xs flex items-center gap-1.5" title="Download Markdown text">
+                  <button id="downloadSummaryBtn" class="bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 font-semibold p-2.5 rounded-xl transition text-xs flex items-center gap-1.5" title="Download summary PDF">
                     <i class="fas fa-download"></i> Save
                   </button>
                 </div>

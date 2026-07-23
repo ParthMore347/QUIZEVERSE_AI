@@ -1,16 +1,32 @@
 import os
 import datetime
+import secrets
 from typing import Optional
 import jwt
 from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
 from sqlalchemy.orm import Session
 from werkzeug.security import generate_password_hash, check_password_hash
+from dotenv import load_dotenv
+
+# Setup absolute path for loading .env config
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+env_path = os.path.join(BASE_DIR, ".env")
+if os.path.exists(env_path):
+    load_dotenv(dotenv_path=env_path)
+else:
+    load_dotenv()
 
 from database import get_db, User
 
 # Security Configurations
-SECRET_KEY = os.environ.get("JWT_SECRET_KEY", "quizverse-super-secret-key-change-in-production")
+SECRET_KEY = os.environ.get("JWT_SECRET_KEY")
+if not SECRET_KEY:
+    import logging
+    logging.getLogger("quizverse.auth").warning(
+        "JWT_SECRET_KEY environment variable not set. Generating a random key for this run."
+    )
+    SECRET_KEY = secrets.token_hex(32)
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60 * 24  # 24 hours (1 day)
 

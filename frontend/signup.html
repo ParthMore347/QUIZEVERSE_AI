@@ -68,12 +68,12 @@
       </div>
 
       <div class="space-y-1">
-        <label for="password" class="text-xs font-bold text-gray-600 dark:text-gray-400 uppercase tracking-wider">Password</label>
+        <label for="password" class="text-xs font-bold text-gray-600 dark:text-gray-400 uppercase tracking-wider">Password <span class="text-[10px] font-normal text-gray-400 dark:text-gray-500 normal-case">(Min. 8 chars, uppercase, digit, symbol)</span></label>
         <div class="relative">
           <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
             <i class="fas fa-lock"></i>
           </span>
-          <input id="password" name="password" type="password" required class="appearance-none rounded-xl relative block w-full pl-10 pr-3 py-3 border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 placeholder-gray-400 dark:placeholder-gray-500 text-gray-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent text-sm transition" placeholder="••••••••">
+          <input id="password" name="password" type="password" required class="appearance-none rounded-xl relative block w-full pl-10 pr-3 py-3 border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 placeholder-gray-400 dark:placeholder-gray-500 text-gray-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent text-sm transition" placeholder="Min. 8 chars, uppercase, digit & symbol">
         </div>
       </div>
 
@@ -109,11 +109,12 @@
   <script>
     // Dynamic API Host Resolution
     const getApiBaseUrl = () => {
-        if (window.location.origin && window.location.origin.includes(':8000')) {
-            return '';
-        }
         if (window.location.protocol.startsWith('http')) {
-            return window.location.origin.replace(/:\d+$/, ':8000');
+            const devPorts = ['5500', '3000', '5173'];
+            if (window.location.port && devPorts.includes(window.location.port)) {
+                return 'http://127.0.0.1:8000';
+            }
+            return '';
         }
         return 'http://127.0.0.1:8000';
     };
@@ -146,8 +147,30 @@
         return;
       }
       
-      if (password.length < 6) {
-        showError("Password must be at least 6 characters long.");
+      if (password.length < 8) {
+        showError("Password must be at least 8 characters long.");
+        return;
+      }
+      
+      const hasUppercase = /[A-Z]/.test(password);
+      const hasLowercase = /[a-z]/.test(password);
+      const hasDigit = /\d/.test(password);
+      const hasSpecial = /[!@#$%^&*(),.?":{}|<>]/.test(password);
+      
+      if (!hasUppercase) {
+        showError("Password must contain at least one uppercase letter.");
+        return;
+      }
+      if (!hasLowercase) {
+        showError("Password must contain at least one lowercase letter.");
+        return;
+      }
+      if (!hasDigit) {
+        showError("Password must contain at least one digit.");
+        return;
+      }
+      if (!hasSpecial) {
+        showError("Password must contain at least one special character.");
         return;
       }
 

@@ -143,11 +143,12 @@
   <script>
     // Dynamic API Host Resolution
     const getApiBaseUrl = () => {
-        if (window.location.origin && window.location.origin.includes(':8000')) {
-            return '';
-        }
         if (window.location.protocol.startsWith('http')) {
-            return window.location.origin.replace(/:\d+$/, ':8000');
+            const devPorts = ['5500', '3000', '5173'];
+            if (window.location.port && devPorts.includes(window.location.port)) {
+                return 'http://127.0.0.1:8000';
+            }
+            return '';
         }
         return 'http://127.0.0.1:8000';
     };

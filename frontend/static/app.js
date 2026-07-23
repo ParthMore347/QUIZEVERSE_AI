@@ -8,11 +8,12 @@ let activeInputTab = 'pdf'; // 'pdf', 'text', or 'prompt'
 
 // Dynamic API Host Resolution
 const getApiBaseUrl = () => {
-    if (window.location.origin && window.location.origin.includes(':8000')) {
-        return '';
-    }
     if (window.location.protocol.startsWith('http')) {
-        return window.location.origin.replace(/:\d+$/, ':8000');
+        const devPorts = ['5500', '3000', '5173'];
+        if (window.location.port && devPorts.includes(window.location.port)) {
+            return 'http://127.0.0.1:8000';
+        }
+        return '';
     }
     return 'http://127.0.0.1:8000';
 };
@@ -517,15 +518,54 @@ function setupSummaryActions() {
 
     if (downloadBtn) {
         downloadBtn.addEventListener('click', () => {
-            const blob = new Blob([currentSummaryText], { type: 'text/markdown' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `${currentSummaryTitle.replace(/[\s\.\:\/\\]+/g, '_')}_summary.md`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
+            const element = document.getElementById('summaryMarkdownContent');
+            if (!element) return;
+
+            // Set options for PDF generation
+            const opt = {
+                margin:       0.5,
+                filename:     `${currentSummaryTitle.replace(/[\s\.\:\/\\]+/g, '_')}_summary.pdf`,
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true },
+                jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
+            };
+
+            // Create temporary container styled for PDF (light theme, high contrast)
+            const tempContainer = document.createElement('div');
+            tempContainer.style.padding = '20px';
+            tempContainer.style.color = '#111827'; // Dark gray text
+            tempContainer.style.backgroundColor = '#ffffff'; // White background
+            tempContainer.className = 'prose prose-purple max-w-none text-sm leading-relaxed';
+
+            // Add a title header to the PDF
+            const pdfTitle = document.createElement('h1');
+            pdfTitle.textContent = currentSummaryTitle;
+            pdfTitle.style.marginBottom = '20px';
+            pdfTitle.style.borderBottom = '2px solid #e5e7eb';
+            pdfTitle.style.paddingBottom = '10px';
+            pdfTitle.style.color = '#5b21b6'; // Purple-800 for the header
+            tempContainer.appendChild(pdfTitle);
+
+            // Add the summary content
+            const contentDiv = document.createElement('div');
+            contentDiv.innerHTML = element.innerHTML;
+            tempContainer.appendChild(contentDiv);
+
+            // Trigger html2pdf generation
+            if (window.html2pdf) {
+                window.html2pdf().set(opt).from(tempContainer).save();
+            } else {
+                // Fallback to text file download if the CDN library failed to load
+                const blob = new Blob([currentSummaryText], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${currentSummaryTitle.replace(/[\s\.\:\/\\]+/g, '_')}_summary.txt`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
         });
     }
 
