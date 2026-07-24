@@ -2,7 +2,7 @@
 
 **Course Title:** Vibe Coding Masterclass Series  
 **Project Title:** Quizverse AI – Full-Stack Study Companion & Interactive Quiz Generator  
-**Live Application URL:** `[PASTE_YOUR_LIVE_RENDER_URL_HERE]` (e.g., `https://quizverse-ai.onrender.com`)
+**Live Application URL:** `https://quizverse-ai.onrender.com`
 
 ---
 
