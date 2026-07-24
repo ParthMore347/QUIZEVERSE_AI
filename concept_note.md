@@ -1,6 +1,6 @@
 # 🌌 Project Concept Note: Quizverse AI
 
-**Course Title:** Vibe Coding Masterclass Series  
+**Internship Program:** AICTE | IBM SkillsBuild Gen AI & Cloud Computing Internship | BharatCares  
 **Project Title:** Quizverse AI – Full-Stack Study Companion & Interactive Quiz Generator  
 **Live Application URL:** `https://quizverse-ai.onrender.com`  
 **Project Team:** Parth Vikas More (Leader), Hardik Prakash Kotawdekar, Atharva Dingorkar, Pratik Bhosale
