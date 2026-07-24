@@ -9,7 +9,10 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copy the rest of the full-stack application files into the container
 COPY . .
 
-# Expose port 8080 for AWS App Runner visibility
+# Set PYTHONPATH so python can locate backend modules (database.py, auth.py, rate_limiter.py)
+ENV PYTHONPATH=/app/backend
+
+# Expose port 8080 for AWS/Render visibility
 EXPOSE 8080
 
 # Run the uvicorn server engine using production module paths
