@@ -15,3 +15,7 @@ Thumbs.db
 # Ignore SQLite database files
 *.db
 backend/*.db
+
+# Ignore Python virtual environments
+venv/
+.venv/
