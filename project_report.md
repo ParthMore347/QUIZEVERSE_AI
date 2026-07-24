@@ -2,7 +2,7 @@
 
 **Course Title:** Vibe Coding Masterclass Series  
 **Project Title:** Quizverse AI – Full-Stack Study Companion & Interactive Quiz Generator  
-**Student/Author:** Internship Project Submission  
+**Project Team:** Parth Vikas More (Leader), Hardik Prakash Kotawdekar, Atharva Dingorkar, Pratik Bhosale  
 **Live Render Application URL:** `https://quizverse-ai.onrender.com`
 
 ---
