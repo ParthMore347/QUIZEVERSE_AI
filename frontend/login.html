@@ -1,86 +1,121 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>QuizVerse • Sign In</title>
+
+  <script>
+    (function () {
+      var saved = localStorage.getItem('quizverse-theme');
+      if (saved === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/dark-mode.css">
-  <style>
-    body {
-      font-family: 'Poppins', sans-serif;
-    }
-  </style>
 </head>
-<body class="bg-gray-50 min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 transition-colors duration-200">
-  
-  <!-- Subtle theme toggle button -->
-  <div class="absolute top-4 right-4">
-    <button id="darkModeToggle" class="w-10 h-10 rounded-lg bg-white/80 dark:bg-gray-800/80 shadow-md hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center justify-center transition border border-gray-200/50 dark:border-gray-700/50">
-      <i class="fas fa-sun text-gray-700 dark:text-yellow-400" id="sunIcon"></i>
-      <i class="fas fa-moon text-gray-400 dark:text-gray-300" id="moonIcon" style="display: none;"></i>
-    </button>
-  </div>
+<body class="dark qv-canvas-grid min-h-screen flex flex-col">
 
-  <div class="max-w-md w-full space-y-8 bg-white dark:bg-gray-900 p-8 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-800 transition-all duration-300">
-    <div class="text-center">
-      <a href="/" class="inline-flex items-center gap-2 mb-4">
-        <img src="/static/logo.png" width="48" alt="QuizVerse Logo" class="rounded-lg">
-        <span class="text-2xl font-bold bg-gradient-to-r from-purple-600 to-indigo-600 dark:from-purple-400 dark:to-indigo-400 bg-clip-text text-transparent">QuizVerse</span>
-      </a>
-      <h2 class="text-3xl font-extrabold text-gray-900 dark:text-white">Welcome back</h2>
-      <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
-        Sign in to save your quizzes and review history.
-      </p>
+  <!-- Slim Top Telemetry Bar -->
+  <header class="qv-topbar h-[52px] px-4 sm:px-6 flex items-center justify-between">
+    <a href="/" class="flex items-center gap-2 text-xs qv-text-secondary hover:qv-text-primary transition">
+      <i class="fas fa-arrow-left text-[10px]"></i>
+      <span>Back to Playground</span>
+    </a>
+
+    <div class="flex items-center gap-2">
+      <span class="qv-pill qv-pill-emerald">
+        <span class="qv-dot-emerald"></span>
+        <span>JWT SESSION</span>
+      </span>
+      <button id="darkModeToggle" type="button" class="qv-btn-ghost h-8 px-2.5 flex items-center gap-1.5 text-xs" title="Toggle Theme">
+        <i class="fas fa-sun text-amber-400 text-xs" id="sunIcon"></i>
+        <i class="fas fa-moon qv-text-secondary text-xs" id="moonIcon" style="display: none;"></i>
+        <span id="themeModeLabel" class="qv-mono text-[10px] hidden sm:inline">CARBON</span>
+      </button>
     </div>
+  </header>
 
-    <form id="loginForm" class="mt-8 space-y-4">
-      <div id="errorAlert" class="hidden bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 p-4 rounded-xl text-sm text-red-600 dark:text-red-400 flex items-center gap-2">
-        <i class="fas fa-exclamation-circle"></i>
-        <span id="errorMessage">An error occurred</span>
+  <!-- Main Centered Auth Card -->
+  <main class="flex-1 flex items-center justify-center p-4">
+    <div class="w-full max-w-[400px] qv-card p-6 sm:p-7">
+
+      <div class="flex items-center justify-between mb-5">
+        <a href="/" class="inline-flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg qv-icon-ember flex items-center justify-center">
+            <i class="fas fa-bolt-lightning text-xs"></i>
+          </div>
+          <div>
+            <span class="text-xs font-bold tracking-[0.14em] uppercase qv-text-primary block leading-none">QUIZ • VERSE</span>
+            <span class="qv-mono text-[10px] qv-text-muted mt-0.5 block">ACTIVE RECALL ENGINE</span>
+          </div>
+        </a>
+        <span class="qv-pill qv-pill-slate">AUTH</span>
       </div>
 
-      <div class="space-y-1">
-        <label for="username" class="text-xs font-bold text-gray-600 dark:text-gray-400 uppercase tracking-wider">Username</label>
-        <div class="relative">
-          <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
-            <i class="fas fa-user"></i>
-          </span>
-          <input id="username" name="username" type="text" required class="appearance-none rounded-xl relative block w-full pl-10 pr-3 py-3 border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 placeholder-gray-400 dark:placeholder-gray-500 text-gray-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent text-sm transition" placeholder="Enter username">
+      <div class="mb-5">
+        <h1 class="qv-heading text-xl font-bold">Sign in to workspace</h1>
+        <p class="qv-text-secondary text-xs mt-1">
+          Sync generated quizzes, study guides, and attempt telemetry across sessions.
+        </p>
+      </div>
+
+      <form id="loginForm" class="space-y-3.5">
+        <div id="errorAlert" class="hidden qv-pill-rose rounded-lg p-3 text-xs flex items-center gap-2">
+          <i class="fas fa-triangle-exclamation flex-shrink-0"></i>
+          <span id="errorMessage">Authentication failed</span>
         </div>
-      </div>
 
-      <div class="space-y-1">
-        <label for="password" class="text-xs font-bold text-gray-600 dark:text-gray-400 uppercase tracking-wider">Password</label>
-        <div class="relative">
-          <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
-            <i class="fas fa-lock"></i>
-          </span>
-          <input id="password" name="password" type="password" required class="appearance-none rounded-xl relative block w-full pl-10 pr-3 py-3 border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 placeholder-gray-400 dark:placeholder-gray-500 text-gray-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent text-sm transition" placeholder="••••••••">
+        <div>
+          <label for="username" class="qv-label block mb-1.5">Username</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-3 flex items-center qv-text-muted pointer-events-none">
+              <i class="fas fa-user text-xs"></i>
+            </span>
+            <input id="username" name="username" type="text" autocomplete="username" required class="qv-input w-full h-10 pl-9 pr-3 text-xs" placeholder="Enter your username">
+          </div>
         </div>
+
+        <div>
+          <label for="password" class="qv-label block mb-1.5">Password</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-3 flex items-center qv-text-muted pointer-events-none">
+              <i class="fas fa-lock text-xs"></i>
+            </span>
+            <input id="password" name="password" type="password" autocomplete="current-password" required class="qv-input w-full h-10 pl-9 pr-3 text-xs" placeholder="••••••••">
+          </div>
+        </div>
+
+        <div class="pt-1.5">
+          <button type="submit" id="submitBtn" class="qv-btn-primary relative w-full h-10 px-4 text-xs flex items-center justify-center">
+            <span id="btnText">Sign In</span>
+            <span id="btnSpinner" class="hidden absolute inset-y-0 right-3.5 flex items-center">
+              <i class="fas fa-circle-notch fa-spin text-white text-xs"></i>
+            </span>
+          </button>
+        </div>
+      </form>
+
+      <div class="mt-5 pt-4 border-t qv-divider flex items-center justify-between text-xs">
+        <span class="qv-text-muted">New to QuizVerse?</span>
+        <a href="/signup" class="font-semibold qv-text-accent hover:text-orange-300 transition">Create an account →</a>
       </div>
 
-      <div class="pt-2">
-        <button type="submit" id="submitBtn" class="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-semibold rounded-xl text-white bg-purple-600 hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500 transition shadow-lg shadow-purple-500/20">
-          <span id="btnText">Sign In</span>
-          <span id="btnSpinner" class="hidden absolute inset-y-0 right-4 flex items-center">
-            <i class="fas fa-spinner fa-spin text-white"></i>
-          </span>
-        </button>
-      </div>
-    </form>
-
-    <div class="text-center mt-6 pt-6 border-t border-gray-100 dark:border-gray-800">
-      <p class="text-sm text-gray-500 dark:text-gray-400">
-        New to QuizVerse? 
-        <a href="/signup" class="font-semibold text-purple-600 hover:text-purple-500 dark:text-purple-400 dark:hover:text-purple-300">Create an account</a>
-      </p>
     </div>
-  </div>
+  </main>
 
   <script src="/static/dark-mode.js"></script>
   <script>
@@ -108,9 +143,8 @@
 
     loginForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      
       errorAlert.classList.add('hidden');
-      
+
       const username = usernameInput.value.trim();
       const password = passwordInput.value;
 
@@ -119,16 +153,14 @@
       try {
         const response = await fetch(`${API_BASE_URL}/auth/login/`, {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
+          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ username, password })
         });
 
         const data = await response.json();
 
         if (!response.ok) {
-          throw new Error(data.detail || "Authentication failed.");
+          throw new Error(data.detail || 'Authentication failed.');
         }
 
         if (data.status === 'success' && data.access_token) {
@@ -136,7 +168,7 @@
           localStorage.setItem('username', data.username);
           window.location.href = '/';
         } else {
-          throw new Error("Invalid response schema.");
+          throw new Error('Invalid response schema.');
         }
       } catch (err) {
         showError(err.message);
@@ -152,11 +184,11 @@
     function setLoading(isLoading) {
       if (isLoading) {
         submitBtn.disabled = true;
-        btnText.textContent = "Signing In...";
+        btnText.textContent = 'Signing In...';
         btnSpinner.classList.remove('hidden');
       } else {
         submitBtn.disabled = false;
-        btnText.textContent = "Sign In";
+        btnText.textContent = 'Sign In';
         btnSpinner.classList.add('hidden');
       }
     }

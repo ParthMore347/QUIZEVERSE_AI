@@ -1,8 +1,10 @@
 # 🌌 Project Concept Note: Quizverse AI
 
+**UN SDG Alignment:** UN Sustainable Development Goal 4 (SDG 4) — Quality Education  
 **Internship Program:** AICTE | IBM SkillsBuild Gen AI & Cloud Computing Internship | BharatCares  
 **Project Title:** Quizverse AI – Full-Stack Study Companion & Interactive Quiz Generator  
 **Live Application URL:** `https://quizverse-ai.onrender.com`  
+**Open Source Repository:** `https://github.com/ParthMore347/QUIZEVERSE_AI`  
 **Project Team:** Parth Vikas More (Leader), Hardik Prakash Kotawdekar, Atharva Dingorkar, Pratik Bhosale
 
 ---
@@ -34,7 +36,7 @@ Quizverse AI solves this by automating the creation of interactive study materia
 ## 4. LLM Model & API Used
 * **Model:** `gemini-3.5-flash-lite` (via Google AI Studio / Gemini API for low latency, zero cost on the free tier, and large context windows).
 * **Connection Security:** All communication with the Gemini API (using Google's OpenAI compatibility endpoint) is done strictly server-side through the FastAPI backend (`backend/main.py`) using the `openai.AsyncOpenAI` client. 
-* **Key Protection:** Sensitive API keys are never exposed to the frontend browser client and are kept secure through environment variables (`.env` and AWS App Runner Env configurations).
+* **Key Protection:** Sensitive API keys are never exposed to the frontend browser client and are kept secure through environment variables (`.env` locally and Render Environment Variables in production).
 
 ---
 

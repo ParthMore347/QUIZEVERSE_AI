@@ -1,216 +1,686 @@
 /* ==========================================================================
-   QuizVerse Theme & Color System (Light & Dark Modes)
+   QuizVerse AI — Smoked Carbon Glass & Ember Telemetry Design System
+   Inspired by CY-FOCUS: Frosted dark glass, warm copper ambient glow,
+   blazing vermilion-orange primary accents, crisp white active tab pills,
+   and ZERO purple.
    ========================================================================== */
 
-/* Light Mode Defaults & Palette Overrides */
-body:not(.dark) {
-  background-color: #fdfbf7 !important; /* Soft warm ivory/alabaster */
-  color: #2e2a24 !important;            /* Warm soft charcoal */
+:root {
+  /* Warm Frosted Daylight Glass Tokens */
+  --qv-canvas: #F2F0EC;
+  --qv-rail: rgba(246, 244, 240, 0.78);
+  --qv-topbar: rgba(246, 244, 240, 0.74);
+  --qv-card: linear-gradient(160deg, rgba(255, 255, 255, 0.82) 0%, rgba(250, 248, 245, 0.72) 100%);
+  --qv-card-solid: rgba(255, 255, 255, 0.82);
+  --qv-elevated: rgba(24, 24, 27, 0.04);
+  --qv-hover: rgba(24, 24, 27, 0.07);
+  --qv-border: rgba(24, 24, 27, 0.09);
+  --qv-border-strong: rgba(24, 24, 27, 0.17);
+  --qv-inset: inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+  --qv-shadow: 0 10px 28px -12px rgba(24, 24, 27, 0.10), 0 1px 2px rgba(24, 24, 27, 0.05);
+
+  --qv-text: #141312;
+  --qv-text-secondary: #57534E;
+  --qv-text-muted: #78716C;
+
+  /* Primary Brand Accent: Blazing Vermilion / Ember Orange */
+  --qv-accent: #EA4C0F;
+  --qv-accent-gradient: linear-gradient(180deg, #FF6426 0%, #E0460B 100%);
+  --qv-accent-hover: linear-gradient(180deg, #FF723A 0%, #EE5012 100%);
+  --qv-accent-text: #C2410C;
+  --qv-accent-soft: rgba(234, 76, 15, 0.11);
+  --qv-accent-border: rgba(234, 76, 15, 0.30);
+  --qv-accent-glow: 0 6px 18px -4px rgba(234, 76, 15, 0.35);
+
+  /* Active Pill Tab (Dark pill in light mode, Crisp white pill in dark mode) */
+  --qv-tab-active-bg: #181716;
+  --qv-tab-active-text: #FAF9F6;
+
+  /* Semantic Status Pills */
+  --qv-slate-bg: rgba(87, 83, 78, 0.09);
+  --qv-slate-text: #57534E;
+  --qv-slate-border: rgba(87, 83, 78, 0.18);
+
+  --qv-emerald-bg: rgba(16, 185, 129, 0.11);
+  --qv-emerald-text: #047857;
+  --qv-emerald-border: rgba(16, 185, 129, 0.25);
+
+  --qv-amber-bg: rgba(245, 158, 11, 0.13);
+  --qv-amber-text: #B45309;
+  --qv-amber-border: rgba(245, 158, 11, 0.28);
+
+  --qv-rose-bg: rgba(239, 68, 68, 0.10);
+  --qv-rose-text: #B91C1C;
+  --qv-rose-border: rgba(239, 68, 68, 0.25);
+
+  --qv-ambient-1: rgba(234, 88, 12, 0.12);
+  --qv-ambient-2: rgba(217, 119, 6, 0.06);
 }
 
-body:not(.dark) nav,
-body:not(.dark) aside,
-body:not(.dark) header {
-  background-color: #f7f4ed !important; /* Deeper warm linen for header/sidebar */
-  border-color: #eaddd3 !important;      /* Soft warm border */
-}
+html.dark,
+body.dark {
+  /* Smoked Carbon Glass & Copper Ambient Tokens */
+  --qv-canvas: #09090B;
+  --qv-rail: rgba(14, 13, 14, 0.72);
+  --qv-topbar: rgba(14, 13, 14, 0.56);
+  --qv-card: linear-gradient(160deg, rgba(30, 27, 26, 0.62) 0%, rgba(16, 16, 18, 0.76) 100%);
+  --qv-card-solid: rgba(20, 19, 21, 0.74);
+  --qv-elevated: rgba(255, 255, 255, 0.04);
+  --qv-hover: rgba(255, 255, 255, 0.075);
+  --qv-border: rgba(255, 255, 255, 0.08);
+  --qv-border-strong: rgba(255, 255, 255, 0.16);
+  --qv-inset: inset 0 1px 0 0 rgba(255, 255, 255, 0.10), inset 0 0 24px rgba(249, 115, 22, 0.02);
+  --qv-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.72), 0 2px 6px rgba(0, 0, 0, 0.45);
 
-body:not(.dark) .bg-white {
-  background-color: #ffffff !important; /* Crisp white card containers for readability */
-}
+  --qv-text: #F5F5F4;
+  --qv-text-secondary: #A8A29E;
+  --qv-text-muted: #78716C;
 
-body:not(.dark) .bg-gray-50 {
-  background-color: #fdfbf7 !important; /* Sync body backgrounds */
-}
+  --qv-accent: #F2541B;
+  --qv-accent-gradient: linear-gradient(180deg, #FF6629 0%, #E3480E 100%);
+  --qv-accent-hover: linear-gradient(180deg, #FF763F 0%, #F2541B 100%);
+  --qv-accent-text: #FB923C;
+  --qv-accent-soft: rgba(242, 84, 27, 0.15);
+  --qv-accent-border: rgba(249, 115, 22, 0.34);
+  --qv-accent-glow: 0 8px 24px -4px rgba(242, 84, 27, 0.48);
 
-body:not(.dark) .bg-gray-100 {
-  background-color: #f3eee3 !important; /* Warm beige for interactive widgets */
-}
+  --qv-tab-active-bg: #F5F5F4;
+  --qv-tab-active-text: #0C0A09;
 
-body:not(.dark) .text-gray-950,
-body:not(.dark) .text-gray-900,
-body:not(.dark) .text-gray-800,
-body:not(.dark) .text-gray-700 {
-  color: #2e2a24 !important;            /* Premium warm charcoal text */
-}
+  --qv-slate-bg: rgba(255, 255, 255, 0.055);
+  --qv-slate-text: #A8A29E;
+  --qv-slate-border: rgba(255, 255, 255, 0.10);
 
-body:not(.dark) .text-gray-600,
-body:not(.dark) .text-gray-500 {
-  color: #70695d !important;            /* Warm muted grey */
-}
+  --qv-emerald-bg: rgba(16, 185, 129, 0.11);
+  --qv-emerald-text: #34D399;
+  --qv-emerald-border: rgba(16, 185, 129, 0.24);
 
-body:not(.dark) .text-gray-400 {
-  color: #928a7d !important;            /* Light warm grey */
-}
+  --qv-amber-bg: rgba(245, 158, 11, 0.12);
+  --qv-amber-text: #FBBF24;
+  --qv-amber-border: rgba(245, 158, 11, 0.26);
 
-body:not(.dark) .border-gray-100,
-body:not(.dark) .border-gray-150,
-body:not(.dark) .border-gray-200,
-body:not(.dark) .border-gray-250 {
-  border-color: #ebdcd0 !important;      /* Warm border system */
-}
+  --qv-rose-bg: rgba(239, 68, 68, 0.13);
+  --qv-rose-text: #F87171;
+  --qv-rose-border: rgba(239, 68, 68, 0.28);
 
-body:not(.dark) select,
-body:not(.dark) textarea,
-body:not(.dark) input {
-  background-color: #fdfbf7 !important;
-  border-color: #ebdcd0 !important;
-  color: #2e2a24 !important;
-}
-
-body:not(.dark) select:focus,
-body:not(.dark) textarea:focus,
-body:not(.dark) input:focus {
-  border-color: #9333ea !important;
-}
-
-body:not(.dark) .agent-input-container {
-  background: rgba(253, 251, 247, 0.9) !important;
-  border-color: #eaddd3 !important;
-}
-
-body:not(.dark) .sidebar-history-item:hover {
-  background-color: #f3eee3 !important;
-}
-
-.quiz-card {
-  background-color: #ffffff;
-  color: #2e2a24;
-  border: 1px solid #ebdcd0;
-}
-
-.quiz-question {
-  color: #2e2a24 !important;
-}
-
-.option-btn {
-  background-color: #ffffff;
-  color: #2e2a24 !important;
-  border: 1px solid #ebdcd0;
-  transition: all 0.2s ease-in-out;
-}
-
-.option-btn:hover:not(:disabled) {
-  background-color: #faf6ed !important;
-  border-color: #9333ea !important;
-  color: #6b21a8 !important;
-}
-
-.option-btn.opt-correct {
-  background-color: #dcfce7 !important;
-  border: 2px solid #16a34a !important;
-  color: #14532d !important;
-}
-
-.option-btn.opt-incorrect {
-  background-color: #ffe4e6 !important;
-  border: 2px solid #e11d48 !important;
-  color: #881337 !important;
-}
-
-.option-btn.opt-dimmed {
-  background-color: #fcfbfa !important;
-  border-color: #f3eee3 !important;
-  color: #928a7d !important;
-  opacity: 0.6;
+  --qv-ambient-1: rgba(234, 88, 12, 0.22);
+  --qv-ambient-2: rgba(180, 83, 9, 0.11);
 }
 
 /* ==========================================================================
-   Dark Mode Overrides
+   Base Canvas, Warm Ambient Lighting & Typography
    ========================================================================== */
-body.dark {
-  background-color: #0b0f19 !important;
-  color: #f8fafc !important;
+html,
+body {
+  background-color: var(--qv-canvas);
+  color: var(--qv-text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-body.dark nav {
-  background-color: #111827 !important;
-  border-bottom: 1px solid #1f2937 !important;
+/* Smoked Carbon Canvas with Warm Copper Top-Edge Ambient Light */
+.qv-canvas-grid {
+  background-color: var(--qv-canvas);
+  background-image:
+    radial-gradient(ellipse 75% 44% at 56% -6%, var(--qv-ambient-1), transparent 72%),
+    radial-gradient(circle 520px at 88% 14%, var(--qv-ambient-2), transparent 70%),
+    radial-gradient(circle 420px at 8% 4%, rgba(249, 115, 22, 0.06), transparent 65%);
+  background-attachment: fixed;
 }
 
-body.dark footer {
-  background-color: #030712 !important;
+.qv-heading {
+  letter-spacing: -0.025em;
+  color: var(--qv-text);
 }
 
-body.dark .quiz-card,
-body.dark #quizPlayground>div {
-  background-color: #111827 !important;
-  border-color: #1f2937 !important;
-  color: #f8fafc !important;
+.qv-label {
+  font-size: 10.5px;
+  line-height: 1.2;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--qv-text-muted);
 }
 
-body.dark .quiz-question,
-body.dark #questionText {
-  color: #f8fafc !important;
+.qv-mono,
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
-body.dark .option-btn {
-  background-color: #1f2937 !important;
-  color: #f3f4f6 !important;
-  border-color: #374151 !important;
+.qv-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
-body.dark .option-btn:hover:not(:disabled) {
-  background-color: #3b0764 !important;
-  border-color: #a855f7 !important;
-  color: #f3e8ff !important;
+.qv-text-primary {
+  color: var(--qv-text);
 }
 
-body.dark .option-btn.opt-correct {
-  background-color: #064e3b !important;
-  border: 2px solid #10b981 !important;
-  color: #ecfdf5 !important;
+.qv-text-secondary {
+  color: var(--qv-text-secondary);
 }
 
-body.dark .option-btn.opt-incorrect {
-  background-color: #4c0519 !important;
-  border: 2px solid #f43f5e !important;
-  color: #fff1f2 !important;
+.qv-text-muted {
+  color: var(--qv-text-muted);
 }
 
-body.dark .option-btn.opt-dimmed {
-  background-color: #111827 !important;
-  border-color: #1f2937 !important;
-  color: #4b5563 !important;
+.qv-text-accent {
+  color: var(--qv-accent-text);
+}
+
+/* ==========================================================================
+   Frosted Glass Surfaces: Sidebar Rail, Top Bar, Bento Glass Cards, Wells
+   ========================================================================== */
+.qv-rail {
+  background: var(--qv-rail);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border-right: 1px solid var(--qv-border);
+}
+
+.qv-topbar {
+  background: var(--qv-topbar);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border-bottom: 1px solid var(--qv-border);
+}
+
+.qv-card {
+  background: var(--qv-card);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  border: 1px solid var(--qv-border);
+  box-shadow: var(--qv-inset), var(--qv-shadow);
+  border-radius: 14px;
+}
+
+.qv-well {
+  background-color: var(--qv-elevated);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--qv-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  border-radius: 10px;
+}
+
+.qv-divider {
+  border-color: var(--qv-border);
+}
+
+.divide-x.qv-divider > :not([hidden]) ~ :not([hidden]),
+.divide-y.qv-divider > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--qv-border);
+}
+
+.qv-input {
+  background-color: var(--qv-elevated);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--qv-border);
+  color: var(--qv-text);
+  border-radius: 9px;
+  transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.qv-input::placeholder {
+  color: var(--qv-text-muted);
+}
+
+.qv-input:hover {
+  border-color: var(--qv-border-strong);
+}
+
+.qv-input:focus {
+  outline: none;
+  border-color: var(--qv-accent);
+  box-shadow: 0 0 0 3px var(--qv-accent-soft);
+}
+
+select.qv-input {
+  cursor: pointer;
+}
+
+html.dark select.qv-input option,
+body.dark select.qv-input option {
+  background-color: #161517;
+  color: #F5F5F4;
+}
+
+/* ==========================================================================
+   Buttons & CY-FOCUS Split Ember CTA
+   ========================================================================== */
+.qv-btn-primary {
+  background: var(--qv-accent-gradient);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), var(--qv-accent-glow);
+  border-radius: 9px;
+  font-weight: 600;
+  transition: filter 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+.qv-btn-primary:hover:not(:disabled) {
+  background: var(--qv-accent-hover);
+  filter: brightness(1.04);
+}
+
+.qv-btn-primary:active:not(:disabled) {
+  transform: translateY(0.5px);
+}
+
+.qv-btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Split-Compartment CTA Button (mirrors CY-FOCUS "New task | +") */
+.qv-btn-split {
+  background: var(--qv-accent-gradient);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30), var(--qv-accent-glow);
+  border-radius: 9px;
+  font-weight: 600;
+  overflow: hidden;
+  transition: filter 0.15s ease, transform 0.1s ease;
+}
+
+.qv-btn-split:hover {
+  background: var(--qv-accent-hover);
+}
+
+.qv-btn-split-icon {
+  border-left: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(0, 0, 0, 0.10);
+}
+
+/* Frosted Glass Secondary Button (mirrors CY-FOCUS "Download report | ↓") */
+.qv-btn-ghost {
+  background-color: var(--qv-elevated);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--qv-text-secondary);
+  border: 1px solid var(--qv-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  font-weight: 500;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.qv-btn-ghost:hover:not(:disabled) {
+  background-color: var(--qv-hover);
+  color: var(--qv-text);
+  border-color: var(--qv-border-strong);
+}
+
+.qv-btn-ghost:disabled {
   opacity: 0.4;
+  cursor: not-allowed;
 }
 
-/* General Dark Mode Containers */
-body.dark .bg-white {
-  background-color: #111827 !important;
-  color: #f8fafc !important;
+/* Glass Launch Cards */
+.qv-launch-card {
+  position: relative;
+  background: var(--qv-card);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  border: 1px solid var(--qv-border);
+  box-shadow: var(--qv-inset), var(--qv-shadow);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: border-color 0.18s ease, transform 0.14s ease, box-shadow 0.18s ease;
 }
 
-body.dark .bg-gray-50 {
-  background-color: #0b0f19 !important;
+.qv-launch-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle 180px at 15% 0%, rgba(249, 115, 22, 0.10), transparent 70%);
+  opacity: 0.65;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
 }
 
-body.dark .bg-gray-100 {
-  background-color: #1f2937 !important;
-  color: #f8fafc !important;
+.qv-launch-card:hover:not(:disabled) {
+  border-color: var(--qv-border-strong);
+  transform: translateY(-1px);
 }
 
-body.dark .text-gray-900,
-body.dark .text-gray-800,
-body.dark .text-gray-700 {
-  color: #f3f4f6 !important;
+.qv-launch-card.qv-launch-primary {
+  border-color: rgba(249, 115, 22, 0.24);
 }
 
-body.dark .text-gray-500,
-body.dark .text-gray-400 {
-  color: #9ca3af !important;
+.qv-launch-card.qv-launch-primary:hover:not(:disabled) {
+  border-color: var(--qv-accent-border);
+  box-shadow: var(--qv-inset), 0 14px 32px -12px rgba(242, 84, 27, 0.28);
 }
 
-body.dark .border-gray-100,
-body.dark .border-gray-200 {
-  border-color: #1f2937 !important;
+.qv-launch-card.qv-launch-primary:hover:not(:disabled)::before {
+  opacity: 1;
 }
 
-body.dark #explanationBox {
-  background-color: #1e1b4b !important;
-  border-color: #3730a3 !important;
+.qv-launch-card:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
-body.dark #explanationText {
-  color: #e0e7ff !important;
+/* ==========================================================================
+   CY-FOCUS Crisp Pill Tabs & Status Badges
+   ========================================================================== */
+.qv-tab {
+  position: relative;
+  color: var(--qv-text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 7px;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.qv-tab:hover {
+  color: var(--qv-text);
+  background-color: var(--qv-elevated);
+}
+
+.qv-tab.qv-tab-active {
+  background-color: var(--qv-tab-active-bg);
+  color: var(--qv-tab-active-text);
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+}
+
+.qv-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.qv-pill-slate {
+  background-color: var(--qv-slate-bg);
+  color: var(--qv-slate-text);
+  border: 1px solid var(--qv-slate-border);
+}
+
+.qv-pill-emerald {
+  background-color: var(--qv-emerald-bg);
+  color: var(--qv-emerald-text);
+  border: 1px solid var(--qv-emerald-border);
+}
+
+.qv-pill-amber {
+  background-color: var(--qv-amber-bg);
+  color: var(--qv-amber-text);
+  border: 1px solid var(--qv-amber-border);
+}
+
+.qv-pill-rose {
+  background-color: var(--qv-rose-bg);
+  color: var(--qv-rose-text);
+  border: 1px solid var(--qv-rose-border);
+}
+
+.qv-pill-ember {
+  background-color: var(--qv-accent-soft);
+  color: var(--qv-accent-text);
+  border: 1px solid var(--qv-accent-border);
+}
+
+/* Status indicator dots */
+.qv-dot-emerald {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: #10B981;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.65);
+}
+
+.qv-dot-ember {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: #F97316;
+  box-shadow: 0 0 8px rgba(249, 115, 22, 0.75);
+}
+
+/* Icon Badge Boxes */
+.qv-icon-ember {
+  background: linear-gradient(145deg, rgba(249, 115, 22, 0.20), rgba(234, 76, 15, 0.08));
+  border: 1px solid var(--qv-accent-border);
+  color: var(--qv-accent-text);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.qv-icon-glass {
+  background: var(--qv-elevated);
+  border: 1px solid var(--qv-border-strong);
+  color: var(--qv-text);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Frosted Dropzone */
+.qv-dropzone {
+  background: radial-gradient(circle 220px at 50% 0%, rgba(249, 115, 22, 0.07), transparent 75%), var(--qv-elevated);
+  border: 1px dashed var(--qv-border-strong);
+  border-radius: 12px;
+  transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.qv-dropzone:hover {
+  background-color: var(--qv-hover);
+  border-color: var(--qv-accent);
+  box-shadow: inset 0 0 28px rgba(249, 115, 22, 0.06);
+}
+
+/* Prompt container */
+.agent-input-container {
+  background-color: var(--qv-elevated);
+  border: 1px solid var(--qv-border);
+  border-radius: 11px;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.agent-input-container:focus-within {
+  border-color: var(--qv-accent);
+  box-shadow: 0 0 0 3px var(--qv-accent-soft);
+}
+
+/* Quick Prompt Suggestion Chip */
+.prompt-suggest-pill {
+  background-color: var(--qv-elevated);
+  border: 1px solid var(--qv-border);
+  color: var(--qv-text-secondary);
+  border-radius: 7px;
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 5px 10px;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.prompt-suggest-pill:hover {
+  background-color: var(--qv-hover);
+  border-color: var(--qv-accent-border);
+  color: var(--qv-text);
+}
+
+/* ==========================================================================
+   Collapsible Left Glass Rail
+   ========================================================================== */
+.sidebar-history-item {
+  position: relative;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.sidebar-history-item:hover {
+  background-color: var(--qv-elevated);
+  border-color: var(--qv-border);
+}
+
+.sidebar-history-item:hover::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 2.5px;
+  border-radius: 2px;
+  background-color: var(--qv-accent);
+}
+
+@media (min-width: 768px) {
+  aside#sidebar {
+    width: 256px;
+    transition: width 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  body.rail-collapsed aside#sidebar {
+    width: 64px;
+  }
+
+  body.rail-collapsed aside#sidebar .rail-hide-collapsed {
+    display: none !important;
+  }
+
+  body.rail-collapsed aside#sidebar .rail-center-collapsed {
+    justify-content: center !important;
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+  }
+
+  body.rail-collapsed aside#sidebar #newSessionBtn {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    justify-content: center !important;
+  }
+}
+
+/* ==========================================================================
+   Quiz Playground & Answer States
+   ========================================================================== */
+.quiz-question,
+#questionText {
+  color: var(--qv-text);
+  letter-spacing: -0.015em;
+}
+
+.option-btn {
+  background-color: var(--qv-elevated);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--qv-text);
+  border: 1px solid var(--qv-border);
+  border-radius: 10px;
+  transition: background-color 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
+}
+
+.option-btn:hover:not(:disabled) {
+  background-color: var(--qv-hover);
+  border-color: var(--qv-accent-border);
+}
+
+.option-btn.opt-correct {
+  background-color: var(--qv-emerald-bg) !important;
+  border: 1px solid var(--qv-emerald-border) !important;
+  color: var(--qv-emerald-text) !important;
+}
+
+.option-btn.opt-incorrect {
+  background-color: var(--qv-rose-bg) !important;
+  border: 1px solid var(--qv-rose-border) !important;
+  color: var(--qv-rose-text) !important;
+}
+
+.option-btn.opt-dimmed {
+  background-color: transparent !important;
+  border: 1px solid var(--qv-border) !important;
+  color: var(--qv-text-muted) !important;
+  opacity: 0.48;
+}
+
+#explanationBox {
+  background: radial-gradient(circle 260px at 0% 0%, rgba(249, 115, 22, 0.08), transparent 75%), var(--qv-elevated);
+  border: 1px solid var(--qv-border-strong);
+  border-radius: 11px;
+}
+
+#explanationText {
+  color: var(--qv-text);
+}
+
+/* ==========================================================================
+   Markdown Study Guide Typography (#summaryMarkdownContent)
+   ========================================================================== */
+#summaryMarkdownContent h1,
+#summaryMarkdownContent h2,
+#summaryMarkdownContent h3 {
+  color: var(--qv-text);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-top: 1.15rem;
+  margin-bottom: 0.45rem;
+}
+
+#summaryMarkdownContent h1 { font-size: 1.25rem; }
+#summaryMarkdownContent h2 { font-size: 1.08rem; border-bottom: 1px solid var(--qv-border); padding-bottom: 0.3rem; }
+#summaryMarkdownContent h3 { font-size: 0.96rem; }
+
+#summaryMarkdownContent p,
+#summaryMarkdownContent li {
+  color: var(--qv-text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+#summaryMarkdownContent ul,
+#summaryMarkdownContent ol {
+  padding-left: 1.25rem;
+  margin: 0.5rem 0;
+}
+
+#summaryMarkdownContent ul { list-style-type: disc; }
+#summaryMarkdownContent ol { list-style-type: decimal; }
+
+#summaryMarkdownContent strong {
+  color: var(--qv-text);
+  font-weight: 600;
+}
+
+#summaryMarkdownContent code {
+  background-color: var(--qv-elevated);
+  border: 1px solid var(--qv-border);
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  color: var(--qv-text);
+}
+
+/* ==========================================================================
+   Custom Thin Scrollbars
+   ========================================================================== */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(168, 162, 158, 0.22);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(168, 162, 158, 0.38);
 }

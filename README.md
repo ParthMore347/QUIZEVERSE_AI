@@ -1,45 +1,64 @@
 # 🌌 Quizverse AI
 
-Quizverse AI is a full-stack, intelligent study companion and quiz generation platform. It enables users to convert their learning materials (PDF files, pasted notes, or custom topic prompts) into interactive multiple-choice quizzes and detailed study summaries. The application also provides real-time explanations streamed directly to the UI using Server-Sent Events (SSE).
+> **Live Application (Render):** [https://quizverse-ai.onrender.com](https://quizverse-ai.onrender.com)  
+> **GitHub Repository:** [https://github.com/ParthMore347/QUIZEVERSE_AI](https://github.com/ParthMore347/QUIZEVERSE_AI)  
+> **Capstone Alignment:** **UN Sustainable Development Goal 4 (SDG 4) — Quality Education**
+
+Quizverse AI is a full-stack, AI-powered study companion and interactive assessment platform designed to make self-directed learning active, personalized, and accessible. It transforms passive study materials—uploaded PDF textbooks, pasted lecture notes, or custom topic prompts—into interactive multiple-choice quizzes, structured study guides, and real-time streaming AI tutor explanations via Server-Sent Events (SSE).
+
+---
+
+## 🎯 UN SDG 4 Alignment — Quality Education
+
+**UN SDG 4** aims to *"ensure inclusive and equitable quality education and promote lifelong learning opportunities for all."*
+
+Across schools, universities, and self-paced learning environments, students frequently rely on passive study habits—re-reading dense PDFs, slides, and raw notes—because creating practice tests and personalized study guides manually is time-consuming and 1-on-1 tutoring is often unaffordable or unavailable.
+
+**How Quizverse AI Advances SDG 4:**
+- **Passive Material → Active Recall:** Instantly converts static PDFs, lecture notes, and curriculum topics into customizable multiple-choice assessments (`Easy`, `Medium`, `Hard`) that reinforce long-term retention.
+- **Structured Study Guides:** Synthesizes lengthy reading material into scannable Markdown summaries with print-ready, high-contrast client-side PDF export for offline revision.
+- **On-Demand AI Smart Tutor:** Streams real-time, step-by-step explanations via Server-Sent Events (`/explain-answer/`) whenever a learner selects an answer, narrowing feedback loops without requiring paid private tutoring.
+- **Accessible Anywhere:** Deployed as a lightweight web application supporting both instant Guest Mode and authenticated progress tracking across devices.
 
 ---
 
 ## 🚀 Core Features
 
-- **Multi-Source Generation**:
-  - **PDF Parser**: Upload study materials in PDF format (handles text extraction in-memory using `pypdf`).
-  - **Pasted Notes**: Input raw text directly to generate quizzes or study summaries.
-  - **Topic Prompts**: Input a subject/topic and prompt the AI to generate a curriculum study guide or quiz on the fly.
-- **Smart AI Tutor (SSE Streaming)**:
-  - Real-time explanations for correct/incorrect answers using Server-Sent Events (`/explain-answer/`).
-- **Interactive Dashboard & Authentication**:
-  - Secure signup and login flow using JWT (JSON Web Tokens).
-  - Multi-user data isolation with persistent session validation (stable across hot-reloads and restarts).
-- **Study Guide Export**:
-  - Export generated summaries as high-quality PDF files client-side, styled specifically for high-contrast printability.
-- **Comprehensive Analytics & History**:
-  - Persistent history log of all generated quizzes and study guides.
-  - Detailed tracking of quiz attempts, showing scores, correct/incorrect selections, and timestamps.
-- **Premium User Interface**:
-  - A modern, responsive web application featuring a stunning Glassmorphism dark-mode theme.
+- **Multi-Source Content Generation**:
+  - **In-Memory PDF Parser**: Upload study PDFs up to 10 MB with MIME/magic-byte validation and zero-disk-write extraction via `pypdf`.
+  - **Pasted Notes Workspace**: Convert up to 50,000 characters of raw notes or textbook chapters into quizzes or summaries.
+  - **Custom Topic Prompts**: Generate curriculum-aligned quizzes or study guides on the fly from any subject prompt.
+- **Smart AI Tutor (Real-Time SSE Streaming)**:
+  - Streams personalized, token-by-token reasoning explaining why a chosen option is correct or incorrect using `sse-starlette` and the Fetch `ReadableStream` API.
+- **Study Summary Generator & PDF Export**:
+  - Renders clean Markdown study guides via `marked.js` and exports high-contrast, print-friendly PDFs client-side using `html2pdf.js` (plus one-click conversion from any study summary into an interactive quiz).
+- **Secure Authentication & Progress Analytics**:
+  - JWT-based signup/login (`PyJWT`), `werkzeug` (`scrypt`) password hashing, strong password validation, and IP/account rate limiting.
+  - Persistent history dashboard tracking generated quizzes, summaries, percentage scores, and per-question attempt breakdowns.
+- **Responsive Glassmorphic UI & Dark Mode**:
+  - Modern interface styled with TailwindCSS and custom CSS3 variables with persistent Dark/Light theme switching.
 
 ---
 
-## 🛠️ Tech Stack
+## 🛠️ Technology Stack
 
 ### Backend
 - **Framework**: FastAPI (Python 3.11+)
-- **Server**: Uvicorn
-- **ORM & DB**: SQLAlchemy with SQLite (configurable via environment variables)
-- **AI Integration**: OpenAI SDK pointing to OpenRouter (`gpt-4o-mini` by default)
-- **PDF Extraction**: `pypdf`
-- **Security**: PyJWT, `werkzeug` (for password hashing)
+- **ASGI Server**: Uvicorn
+- **ORM & Database**: SQLAlchemy with SQLite (configurable via `DATABASE_URL`)
+- **AI / LLM Integration**: Gemini via Google AI Studio OpenAI-compatible API (`AsyncOpenAI` SDK; also compatible with OpenRouter/OpenAI endpoints)
+- **PDF Text Extraction**: `pypdf` (in-memory `BytesIO` parsing)
+- **Authentication & Security**: `PyJWT` (JSON Web Tokens), `werkzeug` (`scrypt` password hashing), database-backed rate limiter
 - **Real-Time Streaming**: `sse-starlette` (Server-Sent Events)
 
 ### Frontend
-- **Structure**: Vanilla HTML5 (semantic layout)
-- **Styling**: Vanilla CSS (Premium Glassmorphism & Dark Mode, interactive hover effects, smooth transitions)
-- **Logic**: Vanilla JavaScript (Modern Fetch API, EventSource for SSE streaming, `html2pdf.js` for PDF generation, dynamic DOM state management)
+- **Markup & Styling**: HTML5, CSS3 (Glassmorphism & custom Dark Mode theme), TailwindCSS
+- **Client Logic**: Vanilla JavaScript (ES6+, Fetch API, custom `ReadableStream` POST SSE parser, `localStorage` session & theme persistence)
+- **Markdown & Export Libraries**: `marked.js` (live LLM Markdown rendering), `html2pdf.js` (client-side study guide PDF export)
+
+### DevOps & Cloud Deployment
+- **Containerization**: Docker (`python:3.11-slim`)
+- **Cloud Hosting**: Render Web Service ([https://quizverse-ai.onrender.com](https://quizverse-ai.onrender.com))
 
 ---
 
@@ -49,107 +68,140 @@ Quizverse AI is a full-stack, intelligent study companion and quiz generation pl
 QUIZEVERSE_AI/
 │
 ├── backend/
-│   ├── main.py          # FastAPI application server, endpoints, and CORS config
-│   ├── auth.py          # JWT authentication, password hashing, and user dependencies
-│   ├── database.py      # SQLAlchemy models, SQLite engine init, and session yields
-│   ├── requirements.txt # Python dependencies
-│   └── .env             # Environment configuration file (Git-ignored)
+│   ├── main.py           # FastAPI app, generation endpoints, SSE tutor, static serving
+│   ├── auth.py           # JWT authentication, Werkzeug password hashing, user dependencies
+│   ├── database.py       # SQLAlchemy ORM models (User, Quiz, QuizAttempt, RateLimitLog)
+│   ├── rate_limiter.py   # IP and auth-attempt rate limiting
+│   ├── requirements.txt  # Python package dependencies
+│   └── .env              # Local environment variables (git-ignored)
 │
 ├── frontend/
-│   ├── index.html       # Primary application generation workspace dashboard
-│   ├── login.html       # User sign-in interface
-│   ├── signup.html      # User sign-up interface
-│   ├── history.html     # User progress records, quizzes history, and attempt stats
+│   ├── index.html        # Main AI study & quiz generation workspace
+│   ├── login.html        # User sign-in page
+│   ├── signup.html       # User registration page
+│   ├── history.html      # User progress analytics & quiz attempt history
 │   └── static/
-│       ├── app.js       # Client-side core logic and API calls
-│       ├── dark-mode.js # Persistence of theme state
-│       └── dark-mode.css# CSS styling rules (dark theme & glassmorphic cards)
+│       ├── app.js        # Client-side state, API integration, POST SSE reader, PDF export
+│       ├── dark-mode.js  # Theme toggle & localStorage persistence
+│       ├── dark-mode.css # Glassmorphic & dark-mode styling rules
+│       └── logo.png      # Application brand icon
 │
-├── Dockerfile           # Multi-layered Docker container configuration
-├── .gitignore           # Git ignore patterns
-└── README.md            # Project documentation (You are here!)
+├── Dockerfile            # Production Docker container configuration
+├── concept_note.md       # Project concept overview
+├── project_report.md     # Full Capstone architecture & SDG 4 project report
+├── .gitignore            # Excludes .env, SQLite .db files, virtualenvs, and cache files
+└── README.md             # Repository documentation
 ```
 
 ---
 
-## ⚙️ Setup and Configuration
+## ⚙️ Environment Variables
 
-The application is configured using environment variables. Create a `.env` file in the `backend/` directory:
+Create a `.env` file inside the `backend/` directory (`backend/.env`). **Never commit real API keys or secrets.**
 
-### Create `backend/.env`
 ```env
-# 🔑 OpenAI/OpenRouter Authentication
-OPENAI_API_KEY=your-api-key-here
+# 🔑 Gemini (Google AI Studio) or OpenAI-compatible API Key
+OPENAI_API_KEY=your-gemini-or-openai-compatible-api-key
 
-# 🛡️ JWT Authentication Security Key
-JWT_SECRET_KEY=generate-a-long-random-secret-string-here
+# 🤖 AI Provider Base URL & Model (Google AI Studio OpenAI-compatible endpoint shown)
+OPENAI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/
+AI_MODEL=gemini-2.5-flash
 
-# 💾 Database connection URL (defaults to local SQLite database)
-DATABASE_URL=sqlite:///./quizverse.db
+# 🛡️ JWT Authentication Secret Key (use a long random string in production)
+JWT_SECRET_KEY=replace-with-a-long-random-secret-string
 
-# 🤖 AI Provider Configurations
-OPENAI_BASE_URL=https://openrouter.ai/api/v1
-AI_MODEL=openai/gpt-4o-mini
+# 💾 SQLite Database Connection URL (optional; defaults to backend/quizverse.db)
+DATABASE_URL=sqlite:///./backend/quizverse.db
 ```
 
 ---
 
 ## 🏃 How to Run Locally
 
-### 1. Backend Setup
-1. Navigate to the root directory.
-2. Create a Python virtual environment:
+1. **Clone the repository** and navigate into the project root:
+   ```bash
+   git clone https://github.com/ParthMore347/QUIZEVERSE_AI.git
+   cd QUIZEVERSE_AI
+   ```
+
+2. **Create and activate a Python virtual environment**:
    ```bash
    python -m venv venv
-   source venv/Scripts/activate  # On Windows
-   # source venv/bin/activate    # On macOS/Linux
+   # Windows (PowerShell):
+   .\venv\Scripts\Activate.ps1
+   # Windows (Git Bash):
+   # source venv/Scripts/activate
+   # macOS / Linux:
+   # source venv/bin/activate
    ```
-3. Install dependencies:
+
+3. **Install backend dependencies**:
    ```bash
    pip install -r backend/requirements.txt
    ```
-4. Start the development server:
+
+4. **Configure `backend/.env`** using the template in [Environment Variables](#️-environment-variables) above.
+
+5. **Start the FastAPI + Uvicorn server**:
    ```bash
-   uvicorn backend.main:app --reload
+   uvicorn main:app --app-dir backend --reload --port 8000
    ```
-   The backend API will run on `http://127.0.0.1:8000` with Swagger UI documentation available at `http://127.0.0.1:8000/docs`.
+   - **Web Application**: [http://127.0.0.1:8000](http://127.0.0.1:8000)
+   - **Interactive API Docs (Swagger UI)**: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
 
 ---
 
 ## 🐳 Running with Docker
 
-You can package and run the application in a lightweight container:
+Build and run the full-stack container identically to the live Render deployment:
 
-### Build the Image
 ```bash
+# 1. Build the Docker image
 docker build -t quizverse-ai .
-```
 
-### Run the Container
-```bash
+# 2. Run the container on port 8080 using your local backend/.env file
 docker run -p 8080:8080 --env-file backend/.env quizverse-ai
 ```
-The application will be accessible at `http://localhost:8080`.
+
+Open [http://localhost:8080](http://localhost:8080) in your browser.
 
 ---
 
 ## 🔌 API Endpoints Reference
 
 ### Authentication
-- `POST /auth/signup/` - Register a new user accounts.
-- `POST /auth/login/` - Validate credentials and return JWT bearer token.
-- `GET /auth/me/` - Retrieve current user session context.
+- `POST /auth/signup/` — Register a new user account and issue a JWT access token.
+- `POST /auth/login/` — Authenticate credentials and return a JWT bearer token.
+- `GET /auth/me/` — Retrieve the currently authenticated user profile.
 
-### Quiz & Summary Generation
-- `POST /upload-pdf/` - Process PDF upload and generate a quiz or summary.
-- `POST /api/generate-from-text/` - Parse raw textual notes into a quiz or summary.
-- `POST /api/generate-from-prompt/` - Run topic prompt to generate custom quizzes/summaries.
+### Quiz & Study Summary Generation
+- `POST /upload-pdf/` — Extract text from an uploaded PDF in-memory and generate a quiz or study summary.
+- `POST /api/generate-from-text/` — Generate a quiz or study summary from pasted notes.
+- `POST /api/generate-from-prompt/` — Generate a curriculum quiz or study guide from a custom topic prompt.
 
-### History & User Progress
-- `GET /api/history/` - List history of user generated study items.
-- `GET /api/history/{item_id}` - Retrieve details of a quiz or summary with its attempts.
-- `POST /api/save-attempt/` - Save score and correct answers after taking a quiz.
-- `GET /api/attempts/` - Fetch all past quiz attempts for the logged-in user.
+### Smart AI Tutor (Streaming)
+- `POST /explain-answer/` — Stream real-time step-by-step answer explanations via Server-Sent Events (SSE).
 
-### Tutor Services
-- `POST /explain-answer/` - Streams step-by-step explanations via SSE.
+### History & Progress Tracking
+- `GET /api/history/` — List all saved quizzes and study summaries for the logged-in user.
+- `GET /api/history/{item_id}` — Fetch a specific quiz or summary alongside its attempt history.
+- `POST /api/save-attempt/` — Persist a completed quiz attempt score and per-question answers.
+- `GET /api/attempts/` — List all historical quiz attempts for the authenticated user.
+
+---
+
+## 🔮 Future Scope
+
+- **Multilingual Quiz & Study Guide Generation**: Support regional and international languages (e.g., Hindi, Marathi, Spanish, French) so learners can upload notes in one language and practice in their preferred medium of instruction.
+- **Adaptive Difficulty Engine**: Dynamically adjust question complexity in real time based on a learner's historical topic accuracy and spaced-repetition intervals.
+- **Mobile Companion Support**: Package Quizverse AI as an offline-capable Progressive Web App (PWA) / mobile companion with push study reminders and flashcard review decks.
+- **Botpress Conversational Study Assistant**: Integrate an embedded Botpress Q&A helper allowing students to ask follow-up conceptual questions and navigate study topics interactively.
+
+---
+
+## 👥 Project Team & Credits
+
+- **Parth Vikas More** — *Team Leader*
+- **Hardik Prakash Kotawdekar** — *Team Member*
+- **Atharva Dingorkar** — *Team Member*
+- **Pratik Bhosale** — *Team Member*
