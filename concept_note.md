@@ -3,7 +3,7 @@
 **UN SDG Alignment:** UN Sustainable Development Goal 4 (SDG 4) — Quality Education  
 **Internship Program:** AICTE | IBM SkillsBuild Gen AI & Cloud Computing Internship | BharatCares  
 **Project Title:** Quizverse AI – Full-Stack Study Companion & Interactive Quiz Generator  
-**Live Application URL:** `https://quizverse-ai.onrender.com`  
+**Live Application URL:** `https://quizverse-ai-no16.onrender.com`  
 **Open Source Repository:** `https://github.com/ParthMore347/QUIZEVERSE_AI`  
 **Project Team:** Parth Vikas More (Leader), Hardik Prakash Kotawdekar, Atharva Dingorkar, Pratik Bhosale
 

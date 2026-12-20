@@ -4,7 +4,7 @@
 **Project Title:** Quizverse AI – Full-Stack AI Study Companion & Interactive Quiz Generator  
 **Program:** AICTE | IBM SkillsBuild Gen AI & Cloud Computing Capstone | BharatCares  
 **Project Team:** Parth Vikas More (Leader), Hardik Prakash Kotawdekar, Atharva Dingorkar, Pratik Bhosale  
-**Live Application URL (Render):** [https://quizverse-ai.onrender.com](https://quizverse-ai.onrender.com)  
+**Live Application URL (Render):** [https://quizverse-ai-no16.onrender.com](https://quizverse-ai-no16.onrender.com)  
 **Open Source GitHub Repository:** [https://github.com/ParthMore347/QUIZEVERSE_AI](https://github.com/ParthMore347/QUIZEVERSE_AI)
 
 ---
@@ -82,7 +82,7 @@ Across high schools, universities, competitive-exam preparation centers, and sel
   - **marked.js & html2pdf.js:** Secure Markdown rendering and high-contrast client-side PDF study guide export.
 - **DevOps & Cloud Hosting:**
   - **Docker:** Reproducible `python:3.11-slim` container packaging both backend API and static frontend.
-  - **Render:** Managed HTTPS cloud deployment ([https://quizverse-ai.onrender.com](https://quizverse-ai.onrender.com)).
+  - **Render:** Managed HTTPS cloud deployment ([https://quizverse-ai-no16.onrender.com](https://quizverse-ai-no16.onrender.com)).
 
 ### 5.2 Repository Folder Structure
 ```text
@@ -148,13 +148,13 @@ sequenceDiagram
 Quizverse AI is deployed on **Render** as a Docker Web Service directly connected to GitHub:
 1. **Container Build:** Render builds the root `Dockerfile` (`python:3.11-slim`), sets `PYTHONPATH=/app/backend`, and launches `uvicorn backend.main:app --host 0.0.0.0 --port 8080`.
 2. **Environment Configuration:** Production secrets (`OPENAI_API_KEY`, `OPENAI_BASE_URL`, `AI_MODEL`, `JWT_SECRET_KEY`, `DATABASE_URL`) are injected exclusively through Render Environment Variables—never stored in source control.
-3. **Live Production Endpoint:** Accessible publicly over managed HTTPS at [https://quizverse-ai.onrender.com](https://quizverse-ai.onrender.com).
+3. **Live Production Endpoint:** Accessible publicly over managed HTTPS at [https://quizverse-ai-no16.onrender.com](https://quizverse-ai-no16.onrender.com).
 
 ---
 
 ## 6. Application Screenshots
 
-> *Proof-of-work screenshots captured from the live deployed application ([https://quizverse-ai.onrender.com](https://quizverse-ai.onrender.com)):*
+> *Proof-of-work screenshots captured from the live deployed application ([https://quizverse-ai-no16.onrender.com](https://quizverse-ai-no16.onrender.com)):*
 
 ### 6.1 Login & Main Study Workspace Dashboard
 *[Insert Screenshot 1: Quizverse AI Playground / Authentication & Multi-Source Input Tabs (Upload PDF, Paste Text, AI Prompt)]*
@@ -174,7 +174,7 @@ Quizverse AI is deployed on **Render** as a Docker Web Service directly connecte
 
 - **Public GitHub Repository:** [https://github.com/ParthMore347/QUIZEVERSE_AI](https://github.com/ParthMore347/QUIZEVERSE_AI)
   - Includes complete FastAPI backend source code, Vanilla JS/TailwindCSS frontend, `Dockerfile`, `.gitignore` hygiene rules, API reference, and local/Docker setup documentation in `README.md`.
-- **Live Cloud Deployment (Render):** [https://quizverse-ai.onrender.com](https://quizverse-ai.onrender.com)
+- **Live Cloud Deployment (Render):** [https://quizverse-ai-no16.onrender.com](https://quizverse-ai-no16.onrender.com)
 
 ---
 

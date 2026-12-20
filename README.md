@@ -1,6 +1,6 @@
 # 🌌 Quizverse AI
 
-> **Live Application (Render):** [https://quizverse-ai.onrender.com](https://quizverse-ai.onrender.com)  
+> **Live Application (Render):** [https://quizverse-ai-no16.onrender.com](https://quizverse-ai-no16.onrender.com)  
 > **GitHub Repository:** [https://github.com/ParthMore347/QUIZEVERSE_AI](https://github.com/ParthMore347/QUIZEVERSE_AI)  
 > **Capstone Alignment:** **UN Sustainable Development Goal 4 (SDG 4) — Quality Education**
 
@@ -58,7 +58,7 @@ Across schools, universities, and self-paced learning environments, students fre
 
 ### DevOps & Cloud Deployment
 - **Containerization**: Docker (`python:3.11-slim`)
-- **Cloud Hosting**: Render Web Service ([https://quizverse-ai.onrender.com](https://quizverse-ai.onrender.com))
+- **Cloud Hosting**: Render Web Service ([https://quizverse-ai-no16.onrender.com](https://quizverse-ai-no16.onrender.com))
 
 ---
 
